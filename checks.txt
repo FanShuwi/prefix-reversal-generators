@@ -1,0 +1,9 @@
+exact Schreier-Sims upper-bound checks 455
+maximum achieved at earliest tested n for each k {2: (7, [4, 5, 6]), 3: (7, [4, 6]), 4: (11, [6, 7, 8, 9, 10]), 5: (10, [6, 8]), 6: (13, [7, 8, 9, 10, 11, 12]), 7: (15, [8, 10, 12, 14]), 8: (15, [9, 10, 11, 12, 13, 14]), 9: (14, [10, 12]), 10: (15, [11, 12, 13, 14]), 11: (15, [12, 14]), 12: (15, [13, 14]), 13: (15, [14]), 14: (16, [15])}
+orbits compared with residue criterion 50021
+7 4 2 True True
+17 12 4 False True
+23 18 4 True True
+29 25 3 False False
+31 28 2 True True
+31 29 2 True True

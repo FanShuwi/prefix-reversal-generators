@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in,top=0.92in,bottom=0.87in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Generating the symmetric group with three prefix reversals},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Three prefix reversals}
+\fancyhead[R]{\small\itshape Fixed-length generation}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fk}{F_k}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Generating the symmetric group\\[3pt] with three prefix reversals}\par
+\vspace{6pt}
+{\large The extremal number of middle lengths}\par
+\vspace{5pt}
+{\small Research note \enspace$\cdot$\enspace 26 November 2026}
+\end{center}
+\smallskip
+\begin{abstract}
+Fix the shortest of three prefix reversals and vary the length of the middle reversal. We prove that the largest possible number of middle lengths generating the full symmetric group is \(k+1\) for even shortest length \(k\), and \((k+1)/2\) for odd \(k\). This establishes Conjecture~5 of Blanco et al. The maximum occurs at infinitely many prime degrees. We give an arithmetic test for generation at sufficiently large prime degrees and compute the relative density of maximizers among primes congruent to \(3\) modulo~\(4\).
+\end{abstract}
+
+\section{The extremal problem}
+On \([n]=\{1,\dots,n\}\), the prefix reversal \(r_j\) sends \(i\le j\) to \(j+1-i\) and fixes \(i>j\). For \(2\le k<m<n\), write
+\[
+G(n,m,k)=\langle r_n,r_m,r_k\rangle,\qquad
+\Fk(n)=\{m:k<m<n,\ G(n,m,k)=\Sym_n\}.
+\]
+Blanco et al.\ \cite[\S4.1]{blanco} asked for the maximum size of \(\Fk(n)\) as \(n\) varies with \(k\) fixed.
+\begin{theorem}\label{th:max}
+For every \(k\ge2\),
+\[
+M_k:=\max_{n>k+1}|\Fk(n)|
+   =\begin{cases} k+1,&k\text{ even},\\ (k+1)/2,&k\text{ odd}.\end{cases}
+\]
+Infinitely many prime degrees attain this maximum.
+\end{theorem}
+
+\subsection*{The upper bounds}
+Lei et al.\ \cite[Thm.~3.1]{lei} proved that generation requires \(m+k\ge n-1\) for odd \(n\), and \(m+k\ge n\) for even \(n\). Here is their edge-count argument. Draw the transpositions of the three reversals as edges on \([n]\), colored by their generator. The components are the orbits. A connected graph needs at least \(n-1\) edges, and here the edge count, with multiplicity, is
+\[
+E=\lfloor n/2\rfloor+\lfloor m/2\rfloor+\lfloor k/2\rfloor .
+\]
+If \(n\) is even and \(E=n-1\), connectedness gives a tree. Color each vertex by the parity of the number of \(r_n\)-edges on its path from a fixed root. Both \(r_m\) and \(r_k\) preserve these colors. The perfect matching \(r_n\) swaps them, so the two color classes form a nontrivial invariant partition. Full generation consequently requires \(E\ge n\) when \(n\) is even. The asserted inequalities follow.
+
+Write \(d=n-m\). For odd \(n\) the upper bound gives \(d\le k+1\), and for even \(n\) it gives \(d\le k\). If \(k\) is odd, \(m\) must be even. Otherwise \(r_m,r_k\) preserve position parity and \(r_n\) globally preserves or exchanges its two classes. For odd \(n\) there are at most \((k+1)/2\) odd gaps. For even \(n\) there are at most \((k-1)/2\) even gaps. This proves both upper bounds in Theorem~\ref{th:max}.
+
+\newpage
+\section{Orbits and generation at prime degrees}
+Lei et al.\ \cite[Lem.~3.2]{lei} established that \(\gcd(n-m,n-k)=1\) is necessary for generation of \(\Sym_n\). In the range left by the upper bound, we can describe orbits directly. This also explains when a common divisor of two permits transitivity.
+\begin{lemma}\label{lem:res}
+Let \(d=n-m\le k+1\) and \(g=\gcd(d,n-k)\). Then \(G(n,m,k)\) acts transitively precisely if \(g=1\), or if \(g=2\) and \(n\) is even.
+\end{lemma}
+\begin{proof}
+For every \(1\le i\le n-d\), we have \(r_nr_m(i)=i+d\). Thus the positions in each individual residue class modulo \(d\) lie in a single component of the colored graph. Contract each such class. On the resulting vertices, \(r_n\) joins \(x\) to \(A(x)=n+1-x\pmod d\). The edges of \(r_m\) are of the same form or are loops, since \(m\equiv n\pmod d\). The third reversal joins \(x\) to \(B(x)=k+1-x\pmod d\) whenever \(x\) has a representative in \([k]\). All residues have such representatives if \(d\le k\). At the boundary \(d=k+1\), only \(0\) is missing, and \(B(0)=0\). Removing this loop does not change connectivity.
+
+The components are therefore the orbits of \(\langle A,B\rangle\) on \(\Z/d\Z\). The product \(AB\) translates by \(n-k\), and its orbits are the residue classes modulo \(g\). On these classes the two reflections induce the same map, \(x\mapsto n+1-x\). An involution can be transitive on at most two points. For \(g=2\) it interchanges the two classes exactly when \(n\) is even.
+\end{proof}
+
+\begin{theorem}\label{th:prime}
+Let \(2\le k<m<p\), with \(p\) prime. Assume either \(p>(2k+1)^2\), or \(p\ge41\) and \(4k<p\). Write \(d=p-m\). Then \(G(p,m,k)=\Sym_p\) exactly when
+\[
+d\le k+1,\qquad \gcd(d,p-k)=1,\qquad
+\{p,m,k\}\bmod 4\text{ meets }\{2,3\}.
+\]
+Here the last condition means that at least one of the three lengths is congruent to \(2\) or \(3\) modulo~\(4\).
+\end{theorem}
+\begin{proof}
+Necessity of the first two conditions follows from the upper bound and Lemma~\ref{lem:res}. The reversal \(r_j\) has sign \((-1)^{\lfloor j/2\rfloor}\), which gives necessity of the third.
+
+Conversely, the residue lemma gives transitivity. A transitive group of prime degree is primitive, since the translates of any block partition the points into parts of equal size. The nonidentity element \(r_k\) moves \(2\lfloor k/2\rfloor\le k\) points. If \(p>(2k+1)^2\), this number is less than \((\sqrt p-1)/2\). Babai's minimum-degree bound for primitive groups \cite[Thm.~3.1]{maroti} then implies \(G\supseteq\Alt_p\).
+
+Under the second hypothesis, use Burnside's theorem for transitive groups of prime degree \cite[Thm.~1]{dobson}. Such a group is doubly transitive or is conjugate into the affine group on \(\mathbb F_p\). The affine alternative is impossible since every nonidentity affine map fixes at most one point, whereas \(r_k\) fixes at least \(p-k\ge2\). Bochert's bound \cite[Thm.~3.1]{schomburg} gives minimum support at least \(p/4\) for a doubly transitive group of degree \(p\ge38\) that does not contain \(\Alt_p\). As \(k<p/4\), we again have \(G\supseteq\Alt_p\). The odd generator now gives \(G=\Sym_p\) in both cases.
+\end{proof}
+
+\newpage
+\section{Attainment and density}
+\begin{proof}[Proof of attainment in Theorem~\ref{th:max}]
+Choose \(p\equiv3\pmod4\) so that \(r_p\) is odd. For each odd prime \(q\le k+1\), choose \(a_q\pmod q\) outside \(\{0,k\pmod q\}\). Such a class exists even for \(q=3\). The congruences \(p\equiv a_q\pmod q\), together with \(p\equiv3\pmod4\), determine a reduced residue class by the Chinese remainder theorem. Dirichlet's theorem supplies infinitely many primes in the class. Restrict to \(p>(2k+1)^2\), which also ensures \(p-d>k\) for every \(1\le d\le k+1\).
+
+If \(k\) is even, \(p-k\) is odd and avoids every prime factor of every \(d\le k+1\). Theorem~\ref{th:prime} gives generation for all \(k+1\) gaps. If \(k\) is odd, the same argument covers all odd gaps through \(k\). There are \((k+1)/2\) of them. Both counts attain the upper bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:density}
+Set \(K=k+1\) for even \(k\), and \(K=k\) for odd \(k\). Among the primes \(p\equiv3\pmod4\), the relative natural density of those for which \(|\Fk(p)|=M_k\) equals
+\[
+\prod_{\substack{3\le q\le K\\q\ \mathrm{prime},\;q\nmid k}}\frac{q-2}{q-1}.
+\]
+An empty product is 1.
+\end{corollary}
+\begin{proof}
+For all sufficiently large primes in this progression, maximizing requires every candidate gap to be coprime to \(p-k\). The prime 2 causes no obstruction. For even \(k\) the difference \(p-k\) is odd, and for odd \(k\) all candidate gaps are odd. Each odd prime \(q\le K\) is itself an eligible gap. Thus exactly the conditions \(p\not\equiv k\pmod q\) must be imposed for these primes. If \(q\mid k\) this is automatic for \(p> K\). Otherwise it excludes one of \(q-1\) reduced classes modulo \(q\). Chinese remaindering and the prime number theorem for arithmetic progressions give the product.
+\end{proof}
+
+\noindent\textit{Example.} For \(k=4\) the density is \((1/2)(3/4)=3/8\). At \(p=83\) the difference \(83-4=79\) is prime, so all five middle lengths \(78,79,80,81,82\) work. At \(p=43\) the gap \(d=3\) fails since \(3\mid 43-4\).
+
+\smallskip
+\noindent\textit{Scope.} The criterion only treats the stated prime ranges. A literature check located the two necessary conditions in \cite{lei} and no earlier proof of the fixed-\(k\) maximum. The argument proves the maximum without an exhaustive computation. The manuscript has not undergone peer review.
+
+\vspace{-2pt}
+\begin{thebibliography}{5}\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{blanco} S.~A. Blanco, M.~P. Golubyatnikov, E.~V. Konstantinova, N.~V. Maslova and L.~A. Nikiforov. \href{https://doi.org/10.46298/dmtcs.16975}{Generating the symmetric group by three prefix reversals}. \textit{Discrete Math.\ Theor.\ Comput.\ Sci.} 28(1), 2026.
+\bibitem{lei} Y.~Lei, J.~Zhao, Z.~Zhu and Y.~Wu. \href{https://arxiv.org/abs/2610.30892}{On the generation of the symmetric group by index relations of three prefix reversals}. arXiv:2610.30892, 2026.
+\bibitem{maroti} A.~Mar\'oti. \href{https://doi.org/10.1007/s00013-023-01905-7}{Minimal degree, base size, order: selected topics on primitive permutation groups}. \textit{Archiv der Mathematik}, 2023.
+\bibitem{dobson} E.~Dobson and D.~Witte. \href{https://deductivepress.ca/dmorris/papers/Permp2.pdf}{Transitive permutation groups of prime-squared degree}. \textit{J. Algebraic Combin.} 16 (2002), 43--69.
+\bibitem{schomburg} B.~Schomburg. \href{https://arxiv.org/abs/2209.12049}{Bochert's results on the minimal degree of multiply transitive permutation groups}. arXiv:2209.12049, 2022.
+\end{thebibliography}
+\end{document}
